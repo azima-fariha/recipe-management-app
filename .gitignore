@@ -221,11 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-/timer
 
-# Interview prep notes (personal, not project documentation)
-system_design_script.md
-interview-prep-agent-harness-questions.md
 
 # Personal learning material: lessons, notes, references (not part of the project)
 lessons/

@@ -4,7 +4,7 @@ This is a microservices-based recipe platform. Users sign up, log in, and manage
 
 ## Architecture
 
-![System Design](system-design.jpg)
+![System Design](docs/system-design.jpg)
 
 1. Users sign up, log in, and manage recipes through [frontend](frontend), which talks only to [consumer-api](consumer-api); `consumer-api` proxies requests to the internal services and issues/verifies the session's JWT.
 2. Creating, updating or deleting a recipe in [recipe-service](recipe-service) publishes an event to the Kafka topic `recipe-log`, keyed by `recipe_id`. A delete publishes a tombstone (`value=None`).
