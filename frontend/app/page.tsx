@@ -30,18 +30,16 @@ export default async function HomePage() {
   }
 
   return (
-    <main>
-      <h1>Welcome, {user.full_name ?? user.email}</h1>
-      <p>
-        <Link href="/recipes">Your recipes</Link>
-      </p>
-      <p>
-        <a href="/profile">Profile</a>
-      </p>
-      <p>
-        <a href="/inspiration">Find or invent a recipe from ingredients</a>
-      </p>
-      <LogoutButton />
+    <main className="page">
+      <div className="card">
+        <h1>Welcome, {user.full_name ?? user.email}</h1>
+        <div className="home-links">
+          <Link href="/recipes">Your recipes</Link>
+          <a href="/profile">Profile</a>
+          <a href="/inspiration">Find or invent a recipe from ingredients</a>
+        </div>
+        <LogoutButton />
+      </div>
     </main>
   );
 }

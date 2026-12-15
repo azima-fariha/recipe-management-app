@@ -34,23 +34,27 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Log in</h1>
-      {error && <p role="alert">{error}</p>}
-      <label>
-        Email
-        <input name="email" type="email" autoComplete="email" required />
-      </label>
-      <label>
-        Password
-        <input name="password" type="password" autoComplete="current-password" required />
-      </label>
-      <button type="submit" disabled={pending}>
-        {pending ? "Logging in..." : "Log in"}
-      </button>
-      <p>
-        No account yet? <a href="/signup">Sign up</a>
-      </p>
-    </form>
+    <div className="auth-shell">
+      <div className="card auth-card">
+        <form onSubmit={handleSubmit}>
+          <h1>Log in</h1>
+          {error && <p className="alert alert-error" role="alert">{error}</p>}
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autoComplete="current-password" required />
+          </label>
+          <button className="btn" type="submit" disabled={pending}>
+            {pending ? "Logging in..." : "Log in"}
+          </button>
+          <p className="hint">
+            No account yet? <a href="/signup">Sign up</a>
+          </p>
+        </form>
+      </div>
+    </div>
   );
 }

@@ -24,8 +24,8 @@ export function DeleteRecipeButton({ recipeId }: { recipeId: string }) {
 
   return (
     <div>
-      {error && <p role="alert">{error}</p>}
-      <button type="button" onClick={handleDelete} disabled={pending}>
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
+      <button className="btn btn-danger" type="button" onClick={handleDelete} disabled={pending}>
         {pending ? "Deleting..." : "Delete recipe"}
       </button>
     </div>

@@ -29,18 +29,22 @@ export default async function ProfilePage() {
   }
 
   return (
-    <main>
-      <h1>Your profile</h1>
-      <p>{user.email}</p>
-      <ProfileForm
-        initialFullName={user.full_name}
-        initialDietaryRestrictions={user.dietary_restrictions ?? null}
-        initialPreferences={user.preferences ?? null}
-      />
-      <DeleteAccountButton />
-      <p>
-        <a href="/">Back home</a>
-      </p>
+    <main className="page">
+      <a className="nav-back" href="/">
+        ← Back home
+      </a>
+      <div className="card">
+        <h1>Your profile</h1>
+        <p className="hint">{user.email}</p>
+        <ProfileForm
+          initialFullName={user.full_name}
+          initialDietaryRestrictions={user.dietary_restrictions ?? null}
+          initialPreferences={user.preferences ?? null}
+        />
+        <div className="actions">
+          <DeleteAccountButton />
+        </div>
+      </div>
     </main>
   );
 }

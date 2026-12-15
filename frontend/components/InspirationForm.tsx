@@ -35,44 +35,46 @@ export function InspirationForm() {
   }
 
   return (
-    <main>
-      <p>
-        <Link href="/">Back home</Link>
-      </p>
-      <h1>Find or invent a recipe</h1>
-      <form onSubmit={handleSubmit}>
-        <label>
-          What ingredients do you have?
-          <textarea
-            name="ingredients"
-            required
-            disabled={pending}
-            placeholder="e.g. eggs, flour, milk"
-          />
-        </label>
-        <button type="submit" disabled={pending}>
-          {pending ? "Searching..." : "Find a recipe"}
-        </button>
-      </form>
+    <main className="page">
+      <Link className="nav-back" href="/">
+        ← Back home
+      </Link>
+      <div className="card">
+        <h1>Find or invent a recipe</h1>
+        <form onSubmit={handleSubmit}>
+          <label>
+            What ingredients do you have?
+            <textarea
+              name="ingredients"
+              required
+              disabled={pending}
+              placeholder="e.g. eggs, flour, milk"
+            />
+          </label>
+          <button className="btn" type="submit" disabled={pending}>
+            {pending ? "Searching..." : "Find a recipe"}
+          </button>
+        </form>
 
-      {pending && (
-        <p role="status">Looking for a recipe... this can take a moment.</p>
-      )}
-      {error && <p role="alert">{error}</p>}
+        {pending && (
+          <p className="hint" role="status">Looking for a recipe... this can take a moment.</p>
+        )}
+        {error && <p className="alert alert-error" role="alert">{error}</p>}
 
-      {recipe && (
-        <article>
-          <h2>{recipe.name}</h2>
-          <h3>Ingredients</h3>
-          <ul>
-            {recipe.ingredients.map((ingredient) => (
-              <li key={ingredient}>{ingredient}</li>
-            ))}
-          </ul>
-          <h3>Instructions</h3>
-          <p>{recipe.instructions}</p>
-        </article>
-      )}
+        {recipe && (
+          <article>
+            <h2>{recipe.name}</h2>
+            <h3>Ingredients</h3>
+            <ul className="ingredient-list">
+              {recipe.ingredients.map((ingredient) => (
+                <li key={ingredient}>{ingredient}</li>
+              ))}
+            </ul>
+            <h3>Instructions</h3>
+            <p>{recipe.instructions}</p>
+          </article>
+        )}
+      </div>
     </main>
   );
 }

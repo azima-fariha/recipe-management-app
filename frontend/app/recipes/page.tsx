@@ -28,25 +28,29 @@ export default async function RecipesPage() {
   }
 
   return (
-    <main>
-      <p>
-        <Link href="/">Back home</Link>
-      </p>
-      <h1>Your recipes</h1>
-      <p>
-        <Link href="/recipes/new">New recipe</Link>
-      </p>
-      {recipes.length === 0 ? (
-        <p>You haven&apos;t saved any recipes yet.</p>
-      ) : (
-        <ul>
-          {recipes.map((recipe) => (
-            <li key={recipe.id}>
-              <Link href={`/recipes/${recipe.id}`}>{recipe.name}</Link>
-            </li>
-          ))}
-        </ul>
-      )}
+    <main className="page">
+      <Link className="nav-back" href="/">
+        ← Back home
+      </Link>
+      <div className="card">
+        <h1>Your recipes</h1>
+        <div className="actions">
+          <Link className="btn" href="/recipes/new">
+            New recipe
+          </Link>
+        </div>
+        {recipes.length === 0 ? (
+          <p className="empty-state">You haven&apos;t saved any recipes yet.</p>
+        ) : (
+          <ul className="recipe-list">
+            {recipes.map((recipe) => (
+              <li key={recipe.id}>
+                <Link href={`/recipes/${recipe.id}`}>{recipe.name}</Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </main>
   );
 }

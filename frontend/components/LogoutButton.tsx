@@ -11,5 +11,9 @@ export function LogoutButton() {
     router.refresh();
   }
 
-  return <button onClick={handleLogout}>Log out</button>;
+  return (
+    <button className="btn btn-secondary" onClick={handleLogout}>
+      Log out
+    </button>
+  );
 }
