@@ -36,28 +36,32 @@ export function SignupForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>Sign up</h1>
-      {error && <p role="alert">{error}</p>}
-      <label>
-        Name
-        <input name="full_name" type="text" autoComplete="name" required />
-      </label>
-      <label>
-        Email
-        <input name="email" type="email" autoComplete="email" required />
-      </label>
-      <label>
-        Password
-        <input name="password" type="password" autoComplete="new-password" required />
-      </label>
-      <button type="submit" disabled={pending}>
-        {pending ? "Signing up..." : "Sign up"}
-      </button>
-      <p>
-        Already have an account? <a href="/login">Log in</a>
-      </p>
-      <p>There&apos;s no password reset yet, so hold onto your password.</p>
-    </form>
+    <div className="auth-shell">
+      <div className="card auth-card">
+        <form onSubmit={handleSubmit}>
+          <h1>Sign up</h1>
+          {error && <p className="alert alert-error" role="alert">{error}</p>}
+          <label>
+            Name
+            <input name="full_name" type="text" autoComplete="name" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+          <label>
+            Password
+            <input name="password" type="password" autoComplete="new-password" required />
+          </label>
+          <button className="btn" type="submit" disabled={pending}>
+            {pending ? "Signing up..." : "Sign up"}
+          </button>
+          <p className="hint">
+            Already have an account? <a href="/login">Log in</a>
+          </p>
+          <p className="hint">There&apos;s no password reset yet, so hold onto your password.</p>
+        </form>
+      </div>
+    </div>
   );
 }

@@ -51,24 +51,28 @@ export function RecipeForm({ mode, recipe }: RecipeFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>{mode === "create" ? "New recipe" : "Edit recipe"}</h1>
-      {error && <p role="alert">{error}</p>}
-      <label>
-        Name
-        <input name="name" type="text" defaultValue={recipe?.name} required />
-      </label>
-      <label>
-        Ingredients (one per line)
-        <textarea name="ingredients" defaultValue={recipe?.ingredients.join("\n")} required />
-      </label>
-      <label>
-        Instructions
-        <textarea name="instructions" defaultValue={recipe?.instructions} required />
-      </label>
-      <button type="submit" disabled={pending}>
-        {pending ? "Saving..." : "Save recipe"}
-      </button>
-    </form>
+    <main className="page">
+      <div className="card">
+        <form onSubmit={handleSubmit}>
+          <h1>{mode === "create" ? "New recipe" : "Edit recipe"}</h1>
+          {error && <p className="alert alert-error" role="alert">{error}</p>}
+          <label>
+            Name
+            <input name="name" type="text" defaultValue={recipe?.name} required />
+          </label>
+          <label>
+            Ingredients (one per line)
+            <textarea name="ingredients" defaultValue={recipe?.ingredients.join("\n")} required />
+          </label>
+          <label>
+            Instructions
+            <textarea name="instructions" defaultValue={recipe?.instructions} required />
+          </label>
+          <button className="btn" type="submit" disabled={pending}>
+            {pending ? "Saving..." : "Save recipe"}
+          </button>
+        </form>
+      </div>
+    </main>
   );
 }

@@ -48,8 +48,8 @@ export function ProfileForm({
 
   return (
     <form onSubmit={handleSubmit}>
-      {error && <p role="alert">{error}</p>}
-      {success && <p role="status">Profile updated.</p>}
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
+      {success && <p className="alert alert-success" role="status">Profile updated.</p>}
       <label>
         Name
         <input name="full_name" defaultValue={initialFullName ?? ""} required />
@@ -62,7 +62,7 @@ export function ProfileForm({
         Preferences
         <textarea name="preferences" defaultValue={initialPreferences ?? ""} />
       </label>
-      <button type="submit" disabled={pending}>
+      <button className="btn" type="submit" disabled={pending}>
         {pending ? "Saving..." : "Save changes"}
       </button>
     </form>

@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**Keep this file current.** It is read as the authoritative summary of this platform, including by tooling
+outside this repo. When a change adds or removes a service, moves a port, alters a request flow, or changes
+a command below, update the affected section in the same change — before reporting the work done.
+
 ## What this is
 
 A microservices recipe platform: users sign up, log in, and manage recipes through a Next.js

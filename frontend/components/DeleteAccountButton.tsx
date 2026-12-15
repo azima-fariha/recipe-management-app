@@ -23,15 +23,25 @@ export function DeleteAccountButton() {
   }
 
   if (!confirming) {
-    return <button onClick={() => setConfirming(true)}>Delete account</button>;
+    return (
+      <button className="btn btn-danger" onClick={() => setConfirming(true)}>
+        Delete account
+      </button>
+    );
   }
 
   return (
-    <div>
-      {error && <p role="alert">{error}</p>}
+    <div className="confirm-box">
+      {error && <p className="alert alert-error" role="alert">{error}</p>}
       <p>Are you sure? This can&apos;t be undone.</p>
-      <button onClick={handleDelete}>Yes, delete my account</button>
-      <button onClick={() => setConfirming(false)}>Cancel</button>
+      <div className="actions">
+        <button className="btn btn-danger" onClick={handleDelete}>
+          Yes, delete my account
+        </button>
+        <button className="btn btn-secondary" onClick={() => setConfirming(false)}>
+          Cancel
+        </button>
+      </div>
     </div>
   );
 }

@@ -30,9 +30,11 @@ export default async function RecipePage({ params }: RecipePageProps) {
     }
     if (error instanceof ConsumerApiError && error.status === 404) {
       return (
-        <main>
-          <p>That recipe couldn&apos;t be found.</p>
-          <Link href="/recipes">Back to your recipes</Link>
+        <main className="page">
+          <div className="card">
+            <p>That recipe couldn&apos;t be found.</p>
+            <Link href="/recipes">Back to your recipes</Link>
+          </div>
         </main>
       );
     }
@@ -40,29 +42,33 @@ export default async function RecipePage({ params }: RecipePageProps) {
   }
 
   return (
-    <main>
-      <p>
-        <Link href="/recipes">Back to your recipes</Link>
-      </p>
-      <h1>{recipe.name}</h1>
+    <main className="page">
+      <Link className="nav-back" href="/recipes">
+        ← Back to your recipes
+      </Link>
+      <div className="card">
+        <h1>{recipe.name}</h1>
 
-      <h2>Ingredients</h2>
-      <ul>
-        {recipe.ingredients.map((ingredient, index) => (
-          <li key={index}>{ingredient}</li>
-        ))}
-      </ul>
+        <h2>Ingredients</h2>
+        <ul className="ingredient-list">
+          {recipe.ingredients.map((ingredient, index) => (
+            <li key={index}>{ingredient}</li>
+          ))}
+        </ul>
 
-      <h2>Instructions</h2>
-      <p>{recipe.instructions}</p>
+        <h2>Instructions</h2>
+        <p>{recipe.instructions}</p>
 
-      <p>
-        <Link href={`/recipes/${recipe.id}/edit`}>Edit recipe</Link>
-      </p>
-      {/* A recipe fetched by its own id from the URL always has one (see
-          ApiRecipe's id comment in lib/consumer-api.ts — only invented,
-          unsaved recipes from the inspiration flow can lack one). */}
-      {recipe.id && <DeleteRecipeButton recipeId={recipe.id} />}
+        <div className="actions">
+          <Link className="btn btn-secondary" href={`/recipes/${recipe.id}/edit`}>
+            Edit recipe
+          </Link>
+          {/* A recipe fetched by its own id from the URL always has one (see
+              ApiRecipe's id comment in lib/consumer-api.ts — only invented,
+              unsaved recipes from the inspiration flow can lack one). */}
+          {recipe.id && <DeleteRecipeButton recipeId={recipe.id} />}
+        </div>
+      </div>
     </main>
   );
 }
